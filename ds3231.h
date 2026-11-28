@@ -126,7 +126,7 @@ esp_err_t ds3231_free_desc(i2c_dev_t *dev);
  *
  * @return ESP_OK to indicate success
  */
-esp_err_t ds3231_set_time(i2c_dev_t *dev, struct tm *time);
+esp_err_t ds3231_set_time(i2c_dev_t *dev, const struct tm *time);
 
 /**
  * @brief Get the time from the RTC, populates a supplied tm struct
@@ -154,8 +154,8 @@ esp_err_t ds3231_get_time(i2c_dev_t *dev, struct tm *time);
  *
  * @return ESP_OK to indicate success
  */
-esp_err_t ds3231_set_alarm(i2c_dev_t *dev, ds3231_alarm_t alarms, struct tm *time1,
-                           ds3231_alarm1_rate_t option1, struct tm *time2, ds3231_alarm2_rate_t option2);
+esp_err_t ds3231_set_alarm(i2c_dev_t *dev, ds3231_alarm_t alarms, const struct tm *time1,
+                           ds3231_alarm1_rate_t option1, const struct tm *time2, ds3231_alarm2_rate_t option2);
 
 /**
  * @brief Check if oscillator has previously stopped
